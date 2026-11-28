@@ -1,0 +1,12 @@
+# Dependabot: opens ONE pull request per month when newer image versions exist
+# (patch releases of the "minor" tag are pulled weekly by /srv/vpseal/scripts/update.sh).
+# Review, merge, then deploy (.\deploy.ps1 website/vpseal-island).
+version: 2
+updates:
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      docker-images:
+        patterns: ["*"]

@@ -1,0 +1,9 @@
+# Static site: no secrets, no runtime data
+.env
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
