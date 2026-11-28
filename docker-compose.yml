@@ -1,0 +1,24 @@
+services:
+  sub:
+    image: nginx:1.31-alpine
+    container_name: sub
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./src:/usr/share/nginx/html:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.sub.rule=Host(`sub.cm-lab.online`)"
+      - "traefik.http.routers.sub.entrypoints=websecure"
+      - "traefik.http.routers.sub.tls.certresolver=le"
+      - "traefik.http.services.sub.loadbalancer.server.port=80"
+      # Middlewares defined in /srv/vpseal/traefik
+      - "traefik.http.routers.sub.middlewares=errors@docker,compress,blocked-paths,rate-limit,secure-headers,static-cache"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
