@@ -25,6 +25,7 @@ src/                 website content (index.html, robots.txt)
 
 ## Installation
 
+🖥️ On the server (SSH session, as your sudo user):
 ```bash
 git clone https://github.com/Deathvanos/vpseal-island /srv/website/vpseal-island
 cd /srv/website/vpseal-island && docker compose up -d
@@ -32,6 +33,8 @@ cd /srv/website/vpseal-island && docker compose up -d
 The HTTPS certificate is issued automatically on the first request.
 
 ## Maintenance
+
+Commands run on the server, in `/srv/website/vpseal-island`.
 
 | Task | How |
 |---|---|
