@@ -14,7 +14,7 @@ Part of a self-hosted server: requires **[vpseal](https://github.com/Deathvanos/
 
 ```
 docker-compose.yml   nginx container + Traefik labels (sub.cm-lab.online)
-src/                 website content (index.html, robots.txt)
+src/                 website content (index.html, main.js, fonts.css, fonts/ (OFL fonts), robots.txt)
 .github/             Dependabot (monthly nginx upgrade pull requests)
 ```
 
@@ -51,7 +51,8 @@ No runtime data, nothing to back up.
 2. Change the `Host(...)` rule and add the DNS record.
 3. Keep the network `proxy` and the middlewares `errors@docker,compress,blocked-paths,rate-limit,secure-headers,static-csp,static-cache`.
 4. `static-csp` forbids inline scripts: put JavaScript in files (like `src/main.js`), never in `<script>…</script>`
-   or `onclick=`. Styles and Google Fonts are allowed.
+   or `onclick=`. Inline styles are allowed. Fonts are self-hosted (`src/fonts/`, `src/fonts.css`):
+   `static-csp` blocks fonts and files from other sites (Google Fonts…).
 
 ## License
 
