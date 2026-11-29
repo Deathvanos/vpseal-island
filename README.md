@@ -49,7 +49,9 @@ No runtime data, nothing to back up.
 
 1. Copy this repository, rename the service, `container_name` and router (`traefik.http.routers.<name>`).
 2. Change the `Host(...)` rule and add the DNS record.
-3. Keep the network `proxy` and the middlewares `errors@docker,compress,blocked-paths,rate-limit,secure-headers`.
+3. Keep the network `proxy` and the middlewares `errors@docker,compress,blocked-paths,rate-limit,secure-headers,static-csp,static-cache`.
+4. `static-csp` forbids inline scripts: put JavaScript in files (like `src/main.js`), never in `<script>…</script>`
+   or `onclick=`. Styles and Google Fonts are allowed.
 
 ## License
 
